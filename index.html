@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>আল-কুরআনের ১১৪টি সূরার সারসংক্ষেপ — ২০ লাইন করে</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge font-arabic" lang="ar" aria-hidden="true">۞</div>
+        <div>
+          <h1 class="brand-title">আল-কুরআনের ১১৪টি সূরার সারসংক্ষেপ</h1>
+          <p class="brand-subtitle">প্রতিটি সূরার আলাদা ২০ লাইনের বাংলা সারসংক্ষেপ • মোবাইল রেস্পন্সিভ</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="থিম পরিবর্তন করুন">
+          <span aria-hidden="true">🌓</span>
+          <span id="themeLabel">ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="ভূমিকা">
+      <div class="hero-card">
+        <p class="hero-bismillah font-arabic" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h2 class="hero-heading">১ থেকে ১১৪ সূরা — প্রতিটি সূরার ২০ লাইনের সারসংক্ষেপ</h2>
+        <p class="hero-desc">
+          পবিত্র কুরআনের প্রথম সূরা <strong>আল-ফাতিহা</strong> থেকে শেষ সূরা <strong>আন-নাস</strong> পর্যন্ত সকল ১১৪টি সূরার পরিচয়, মূল বিষয়বস্তু, শিক্ষা ও দিকনির্দেশনা সাজানো হয়েছে আলাদা আলাদা ২০ লাইনের সারসংক্ষেপে। যেকোনো সূরা কার্ডে ক্লিক করে বিস্তারিত পড়ুন।
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value">১১৪টি</div>
+            <div class="stat-label">মোট সূরা</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">২০ লাইন</div>
+            <div class="stat-label">প্রতি সূরার সারসংক্ষেপ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">৮৬ / ২৮</div>
+            <div class="stat-label">মাক্কী / মাদানী সূরা</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="bookmarkCount">০টি</div>
+            <div class="stat-label">বুকমার্ক সূরা</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="অনুসন্ধান ও ফিল্টার">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="সূরার নম্বর (১-১১৪), বাংলা বা আরবি নাম, অথবা বিষয় খুঁজুন..."
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="অনুসন্ধান মুছুন">✕</button>
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="সূরা ফিল্টার">
+        <button type="button" class="filter-pill active" data-filter="all">সকল ১১৪টি</button>
+        <button type="button" class="filter-pill" data-filter="Makki">মাক্কী সূরা</button>
+        <button type="button" class="filter-pill" data-filter="Madani">মাদানী সূরা</button>
+        <button type="button" class="filter-pill" data-filter="Bookmarked">বুকমার্ক</button>
+      </div>
+    </section>
+
+    <p id="resultCount" class="result-meta"></p>
+
+    <section id="surahGrid" class="surah-grid" aria-label="সূরার তালিকা"></section>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <h3>কোনো সূরা খুঁজে পাওয়া যায়নি</h3>
+      <p>ভিন্ন শব্দ বা নম্বর দিয়ে খুঁজে দেখুন অথবা ফিল্টার রিসেট করুন।</p>
+      <button type="button" id="resetFiltersBtn" class="icon-btn">সব সূরা দেখুন</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      আল-কুরআনের ১১৪টি সূরার ২০ লাইনের সারসংক্ষেপ • বাংলা ফন্ট: Noto Sans Bengali • আরবি ফন্ট: Scheherazade New
+    </div>
+  </footer>
+
+  <!-- Reader Modal / Mobile Bottom Sheet -->
+  <div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalBnTitle" aria-hidden="true">
+    <div id="modalSheet" class="modal-sheet">
+      <div class="sheet-handle-wrap" aria-hidden="true">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modalBnTitle" class="modal-bn-title"></h2>
+          <p id="modalMetaLine" class="modal-meta-line"></p>
+        </div>
+        <div id="modalArTitle" class="font-arabic modal-ar-title" lang="ar"></div>
+      </div>
+
+      <div class="modal-controls-bar">
+        <div class="control-group">
+          <button type="button" id="fontDecBtn" class="mini-btn" aria-label="লেখা ছোট করুন">অ-</button>
+          <button type="button" id="fontIncBtn" class="mini-btn" aria-label="লেখা বড় করুন">অ+</button>
+        </div>
+
+        <div class="control-group">
+          <button type="button" id="modalBookmarkBtn" class="mini-btn">
+            <span aria-hidden="true">★</span>
+            <span id="modalBookmarkLabel">বুকমার্ক</span>
+          </button>
+          <button type="button" id="copySummaryBtn" class="mini-btn">
+            <span aria-hidden="true">📋</span>
+            <span>কপি</span>
+          </button>
+          <button type="button" id="closeModalBtn" class="mini-btn" aria-label="বন্ধ করুন">✕ বন্ধ</button>
+        </div>
+      </div>
+
+      <div id="modalBody" class="modal-body">
+        <ol id="summaryList" class="summary-list"></ol>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="prevSurahBtn" class="nav-btn">→ পূর্বের সূরা</button>
+        <button type="button" id="nextSurahBtn" class="nav-btn">পরের সূরা ←</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="উপরে যান">↑ উপরে যান</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="surahs-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
